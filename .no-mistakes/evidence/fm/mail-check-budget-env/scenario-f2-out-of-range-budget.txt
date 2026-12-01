@@ -1,0 +1,19 @@
+=== Scenario F2: an out-of-range budget (30) in the watcher environment, new mail uid 7 waiting ===
+-- BASE commit df53ac9f: the check refuses before the poll --
+watcher wake:  <nothing: the watcher never wakes, the mail stays invisible>
+exit status:   2
+durable mail wake rows: 0
+discarded stderr: fm-mail-check: FM_MAIL_CHECK_BUDGET must be a whole number from 5 to 25
+base arm with the same value:    fm-mail-check: FM_MAIL_CHECK_BUDGET must be a whole number from 5 to 25
+rc=2
+base disarm with the same value: fm-mail-check: FM_MAIL_CHECK_BUDGET must be a whole number from 5 to 25
+rc=2
+
+-- FIX 35e02231: the poll runs on the default and the value is named in the wake --
+watcher wake:  mail: new mail: woke for 7; FM_MAIL_CHECK_BUDGET=30 is not a whole number from 5 to 25; polling on the 15s budget
+exit status:   0
+durable queue: 1796081347	1	check	mail:77001/7	check: mail 7 - mail from alice@example.invalid - Quarterly numbers
+fix arm with the same value:    armed: state/mail.check.sh
+rc=0
+fix disarm with the same value: disarmed: state/mail.check.sh
+rc=0

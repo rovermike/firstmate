@@ -1,0 +1,4 @@
+=== Scenario M (boundary): a mailbox slower than any budget still wakes the agent, never goes quiet ===
+.env budget 25; lab mailbox stalls 30s on SELECT (longer than any budget the range allows)
+watcher wake:  mail: poll did not finish within the 25s budget
+exit status=0  elapsed=25s

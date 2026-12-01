@@ -1,0 +1,8 @@
+=== Scenario B: FIX 35e02231 - the same slow mailbox and the same .env ===
+.env:          FM_MAIL_CHECK_BUDGET=25
+armed shim:    exec /Users/mikephilip/.no-mistakes/worktrees/2aef680c1b2d/01M8QBS8DX812FK8CMZEZJNPHE/bin/fm-mail-check.sh check
+watcher wake:  mail: new mail: woke for 42
+elapsed:       18s
+durable wake queue:
+  1796081266	1	check	mail:77002/42	check: mail 42 - mail from gmail-sender@example.invalid - Overnight digest
+mail journal (.mail-woken): 77002/42/retry 

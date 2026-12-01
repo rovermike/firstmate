@@ -1,0 +1,17 @@
+=== Scenario L: a change to the shared .env parser now selects the mail-check suite ===
+working-tree change: bin/fm-env-lib.sh 
+--- FIX 35e02231 selection ---
+  tests/fm-check-unregister.test.sh
+  tests/fm-park.test.sh
+  tests/fm-pipeline-spend.test.sh
+  tests/fm-pr-check-security.test.sh
+  tests/fm-pr-follow.test.sh
+  tests/fm-pr-health.test.sh
+  tests/fm-pr-merge.test.sh
+  tests/fm-pr-reviewers.test.sh
+  tests/fm-pr-state.test.sh
+  tests/fm-review-diff.test.sh
+  tests/fm-teardown.test.sh
+  tests/fm-x-mode.test.sh
+  tests/fm-dispatch-resolve.test.sh
+  tests/fm-mail-check.test.sh

@@ -1,0 +1,7 @@
+=== Scenario A (regression repro): BASE commit df53ac9f ===
+home .env sets FM_MAIL_CHECK_BUDGET=25; lab Gmail answers SELECT after 18s
+.env:          FM_MAIL_CHECK_BUDGET=25
+armed shim:    exec /var/folders/cb/8rpk_9b972q8fy4jm3vy_vgw0000gn/T/fm-maillab.S8LYUH/basewt/bin/fm-mail-check.sh check
+watcher wake:  mail: poll did not finish within the 15s budget
+elapsed:       15s
+durable mail wake rows queued: 0

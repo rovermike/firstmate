@@ -1,0 +1,12 @@
+=== Scenario C: an operator's environment value overrides the .env ===
+.env says 25, watcher environment says 5
+watcher wake:  mail: poll did not finish within the 5s budget   elapsed=5s
+
+=== Scenario D: a zero-padded .env budget (025) is the number it names ===
+.env: FM_MAIL_CHECK_BUDGET=025  (default 15 would cut this 18s poll off)
+watcher wake:  mail: new mail: woke for 42   elapsed=19s
+queued:        1796081303	1	check	mail:77002/42	check: mail 42 - mail from gmail-sender@example.invalid - Overnight digest
+
+=== Scenario E: the .env budget is still cut to fit FM_CHECK_TIMEOUT ===
+.env says 25, watcher per-check bound FM_CHECK_TIMEOUT=10
+watcher wake:  mail: poll did not finish within the 7s budget   elapsed=7s

@@ -1,0 +1,12 @@
+=== Scenario H: a long annotated budget must not cost the poll its own finding ===
+the mailbox endpoint refuses connections (FM_IMAP_PORT=1) and the .env comment is 200 chars
+watcher wake (full line, 240 bytes):
+  mail: fm-mail poll error: [Errno 61] Connection refused; FM_MAIL_CHECK_BUDGET=25 # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [truncated]
+lines printed: 1
+poll's own finding first?  yes
+capped marker present?    yes
+
+=== Scenario I: an absurd digit string cannot become the poll budget ===
+watcher wake:  mail: new mail: woke for 7; FM_MAIL_CHECK_BUDGET=999999999999999999999 is not a whole number from 5 to 25; polling on the 15s budget
+exit status=0  elapsed=0s (a poll that adopted that value would hang to the watcher's own cut)
+durable queue: 1796081365	1	check	mail:77001/7	check: mail 7 - mail from alice@example.invalid - Quarterly numbers

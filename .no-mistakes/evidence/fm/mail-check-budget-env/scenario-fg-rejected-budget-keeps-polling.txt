@@ -1,0 +1,28 @@
+=== Scenario F: an annotated .env budget must not silence the mail plane ===
+operator leaves:  FM_MAIL_CHECK_BUDGET=25 # slow Gmail   (new mail uid 7 waiting)
+
+-- BASE commit df53ac9f --
+watcher wake:  mail: new mail: woke for 7
+exit status:   0
+queued mail:   1 rows
+stderr the watcher discards: 
+
+-- FIX 35e02231 --
+watcher wake:  mail: new mail: woke for 7; FM_MAIL_CHECK_BUDGET=25 # slow Gmail is not a whole number from 5 to 25; polling on the 15s budget
+exit status:   0
+lines printed: 1
+durable queue: 1796081329	1	check	mail:77001/7	check: mail 7 - mail from alice@example.invalid - Quarterly numbers
+
+=== Scenario G: arm and disarm stay usable on a home with a rejected budget ===
+-- BASE --
+armed: state/mail.check.sh
+base arm rc=0
+disarmed: state/mail.check.sh
+base disarm rc=0
+shim still present after base disarm: no
+-- FIX --
+armed: state/mail.check.sh
+fix arm rc=0
+disarmed: state/mail.check.sh
+fix disarm rc=0
+shim present after fix disarm: no

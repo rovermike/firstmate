@@ -1,0 +1,9 @@
+=== Scenario J: with the .env budget honored, a quiet mailbox still stays silent ===
+cycle 1 (uid 7 new):   mail: new mail: woke for 7
+cycle 2 (nothing new): <silent, as the reporting contract requires>
+cycle 3 (nothing new): <silent>
+queue rows still awaiting the agent: 1
+
+=== Scenario K: a home whose .env does not set the budget keeps the documented 15s default ===
+.env budget lines: 0
+watcher wake:  mail: poll did not finish within the 15s budget   elapsed=15s
