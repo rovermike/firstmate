@@ -1,0 +1,13 @@
+### Scenario 2: operator overrides, and the watcher bound still cuts the budget
+# lab home3 .env sets FM_MAIL_CHECK_BUDGET=25; its IMAP fixture stalls SELECT for 90s (slow Gmail)
+
+-- an explicit environment budget wins over the .env (operator override still works)
+$ env -u FM_HOME FM_MAIL_CHECK_BUDGET=5 FM_CHECK_TIMEOUT=30 home3/state/mail.check.sh
+mail: poll did not finish within the 5s budget
+# elapsed=6s
+
+-- the .env budget is still cut down to fit a tightened watcher bound (FM_CHECK_TIMEOUT=10 -> 7s)
+$ env -u FM_HOME -u FM_MAIL_CHECK_BUDGET FM_CHECK_TIMEOUT=10 home3/state/mail.check.sh
+mail: poll did not finish within the 7s budget
+# elapsed=7s
+

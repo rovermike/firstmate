@@ -1,0 +1,25 @@
+### Scenario 3 (adversarial): an annotated .env budget - in range, but not a number
+# home-bad3/.env last line (the shape an operator leaves behind after an incident):
+FM_MAIL_CHECK_BUDGET=25 # slow Gmail
+
+-- cycle 1: mailbox fixture holds unseen uid 105. The watcher-dispatched shim polls anyway,
+   surfaces the mail, and names the bad value on its ONE line.
+$ env -u FM_HOME -u FM_MAIL_CHECK_BUDGET FM_CHECK_TIMEOUT=30 home-bad3/state/mail.check.sh
+# stdout lines=1
+mail: new mail: woke for 105; FM_MAIL_CHECK_BUDGET=25 # slow Gmail is not a whole number from 5 to 25; polling on the 15s budget
+# durable mail wake row queued for the agent to drain (state/.wake-queue):
+1796319638	1	check	mail:30001/105	check: mail 105 - mail from lab-sender@example.invalid - lab message 105
+
+-- cycle 2: mailbox now quiet. The complaint alone is the line; it still prints because the uid-105
+   wake is still queued for the agent (publication evidence), which is the recorded accepted behavior.
+# stdout = [mail: FM_MAIL_CHECK_BUDGET=25 # slow Gmail is not a whole number from 5 to 25; polling on the 15s budget]
+
+-- cycle 3: the agent has drained the mail wake (state/.wake-queue emptied). The identical complaint
+   line is now a proven no-op and the check stays silent instead of waking every cycle.
+# stdout = []  (empty: no wake)
+
+-- BASE commit a1f99d57 on the same home: it never reads the .env at all, so both the operator's 25
+   and the misconfiguration are invisible to it - it polls on 15 and says nothing about either.
+$ env -u FM_MAIL_CHECK_BUDGET FM_CHECK_TIMEOUT=30 FM_HOME=home-bad3 base-bin/fm-mail-check.sh check
+mail: new mail: woke for 106
+# (scenario-3b covers the base refusal path, where the same bad value arrives from the environment)

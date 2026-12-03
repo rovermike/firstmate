@@ -1,0 +1,20 @@
+### Scenario 1: the armed watcher shim honors FM_MAIL_CHECK_BUDGET=25 from the home .env
+# lab home .env (disposable), stalling local IMAP server stands in for a slow Gmail:
+FM_MAIL_USER=lab@example.invalid
+FM_MAIL_PASS=<redacted>
+FM_IMAP_HOST=127.0.0.1
+FM_IMAP_PORT=63552
+FM_SMTP_HOST=127.0.0.1
+FM_SMTP_PORT=63552
+FM_MAIL_TIMEOUT=120
+FM_MAIL_CHECK_BUDGET=25
+
+# the watcher dispatches state/mail.check.sh with no .env loaded and no FM_MAIL_CHECK_BUDGET in its environment:
+$ env -u FM_MAIL_CHECK_BUDGET FM_CHECK_TIMEOUT=30 $LAB/home/state/mail.check.sh
+mail: poll did not finish within the 25s budget
+# exit=0  elapsed=25s
+
+# the same lab home driven by the BASE commit a1f99d57 of bin/fm-mail-check.sh (the reported incident):
+$ env -u FM_MAIL_CHECK_BUDGET FM_CHECK_TIMEOUT=30 FM_HOME=$LAB/home base-bin/fm-mail-check.sh check
+mail: poll did not finish within the 15s budget
+# exit=0  elapsed=16s

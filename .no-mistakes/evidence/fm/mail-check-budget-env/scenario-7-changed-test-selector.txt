@@ -1,0 +1,21 @@
+### Scenario 7: an edit to the shared .env accessor now selects this check's own suite
+# the new consumer bin/fm-mail-check.sh reads the .env through bin/fm-env-lib.sh, so the runner's
+# changed-path selector must run tests/fm-mail-check.test.sh when that accessor is edited.
+
+$ git status --short bin/fm-env-lib.sh
+ M bin/fm-env-lib.sh
+$ bin/fm-test-run.sh --list --changed --base HEAD
+tests/fm-check-unregister.test.sh
+tests/fm-park.test.sh
+tests/fm-pipeline-spend.test.sh
+tests/fm-pr-check-security.test.sh
+tests/fm-pr-follow.test.sh
+tests/fm-pr-health.test.sh
+tests/fm-pr-merge.test.sh
+tests/fm-pr-reviewers.test.sh
+tests/fm-pr-state.test.sh
+tests/fm-review-diff.test.sh
+tests/fm-teardown.test.sh
+tests/fm-x-mode.test.sh
+tests/fm-dispatch-resolve.test.sh
+tests/fm-mail-check.test.sh

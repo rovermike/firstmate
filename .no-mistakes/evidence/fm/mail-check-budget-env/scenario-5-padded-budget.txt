@@ -1,0 +1,17 @@
+### Scenario 5 (adversarial): a zero-padded budget is the number it names
+# home-pad/.env budget line:
+FM_MAIL_CHECK_BUDGET=025
+# this home's IMAP fixture stalls SELECT for 90s, so the effective budget is what the report names
+
+-- this change: 025 is honored as 25 and is not called a bad value
+mail: poll did not finish within the 25s budget
+# elapsed=25s
+
+-- commit 0d40f935 (this branch before the padded-spelling fix): the same value is refused and mislabelled
+mail: FM_MAIL_CHECK_BUDGET=025 is not a whole number from 5 to 25; polling on the 15s budget; poll did not finish within the 15s budget
+# elapsed=15s
+
+-- a digit string too large for the shell's arithmetic is still rejected safely and still polls
+mail: FM_MAIL_CHECK_BUDGET=999999999999999999999999 is not a whole number from 5 to 25; polling on the 15s budget
+-- a non-numeric value behaves the same way
+mail: FM_MAIL_CHECK_BUDGET=abc is not a whole number from 5 to 25; polling on the 15s budget

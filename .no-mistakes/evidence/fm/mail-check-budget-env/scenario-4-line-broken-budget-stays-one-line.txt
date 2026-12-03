@@ -1,0 +1,19 @@
+### Scenario 4 (adversarial): a budget value containing a line break must not split the report
+# the check's report is also the news key its record dedupes on, and the record reads back only
+# the first line, so a two-line report would re-wake the agent on every quiet poll.
+# value driven in: FM_MAIL_CHECK_BUDGET=$(printf '25
+slow Gmail')   (quiet mailbox, nothing queued)
+
+-- this change (ci-2 fix), cycle 1:
+# stdout lines=1
+mail: FM_MAIL_CHECK_BUDGET=25 slow Gmail is not a whole number from 5 to 25; polling on the 15s budget
+-- cycle 2, same value, mailbox still quiet:
+# stdout = []  (empty: the stored line matched, so no repeat wake)
+
+-- the SAME two cycles against commit 9e577114, the state of this branch before the ci-2 fix:
+# cycle 1 stdout lines=2
+| mail: FM_MAIL_CHECK_BUDGET=25
+| slow Gmail is not a whole number from 5 to 25; polling on the 15s budget
+# cycle 2 stdout lines=2  <- the same bad value wakes the agent again
+| mail: FM_MAIL_CHECK_BUDGET=25
+| slow Gmail is not a whole number from 5 to 25; polling on the 15s budget

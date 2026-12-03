@@ -1,0 +1,23 @@
+# Lab setup used for every live scenario in this directory
+#
+# A disposable TLS IMAP server (lab-imap-fixture.py, copied here) stands in for Gmail:
+# self-signed cert for localhost, trusted only by the lab home through SSL_CERT_FILE in its
+# own .env. It speaks real IMAP4rev1 to the real bin/fm-mail.py (imaplib, implicit TLS).
+# Each scenario used a throwaway FM_HOME under $TMPDIR with its own .env and state/, armed
+# through 'bin/fm-mail-check.sh arm', and was driven by executing state/mail.check.sh - the
+# exact bytes the watcher dispatches, which export FM_HOME only and never load the .env.
+# No real mail account, no operator home, and no fleet state were touched; the lab is removed.
+
+# One recorded IMAP conversation, to show the poll is real (passwords redacted by the fixture):
+C: BIKG0 LOGIN <redacted>
+C: BIKG1 CAPABILITY
+C: BIKG2 SELECT INBOX
+C: BIKG3 UID SEARCH UNSEEN
+C: BIKG4 LOGOUT
+C: EKDN0 LOGIN <redacted>
+C: EKDN1 CAPABILITY
+C: EKDN2 SELECT INBOX
+C: EKDN3 UID SEARCH UNSEEN
+C: EKDN4 UID FETCH 101 (BODY.PEEK[HEADER])
+C: EKDN5 LOGOUT
+C: HNJP0 LOGIN <redacted>

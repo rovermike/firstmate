@@ -1,0 +1,24 @@
+FM_TEST_BEGIN 2026-12-03T17:34:36Z tests/fm-mail-check.test.sh family=watcher-wake-lock expected_gate_skip=none
+ok - fm-mail-check: help and usage plumbing
+ok - fm-mail-check: arm writes and binds, re-arm is idempotent, disarm removes
+ok - fm-mail-check: arm resolves a relative home into the shim
+ok - fm-mail-check: arm refuses a symlink at the shim path
+ok - fm-mail-check: arm refuses without the mail plane
+ok - fm-mail-check: a successful poll that surfaces new mail emits one wake line
+ok - fm-mail-check: a poll failure is reported once and re-reported after recovery
+ok - fm-mail-check: an unconfigured home is reported once, not every poll
+ok - fm-mail-check: a slow poll times out into a one-line report
+ok - fm-mail-check: the budget honors the home .env with env-wins, the watcher bound, and padded spellings
+ok - fm-mail-check: a rejected budget reports one line and keeps polling on the default
+ok - fm-mail-check: a fail-closed poll after a wake reports the failure, not the wake
+ok - fm-mail-check: a repeated status-4 fail-closed poll still wakes
+ok - fm-mail-check: a repeated status-2 stays-queued poll still wakes
+ok - fm-mail-check: a repeated failure that queued new mail still wakes
+ok - fm-mail-check: large repeated polls drain every reader without output noise
+ok - fm-mail-check: a repeated timeout still wakes
+ok - fm-mail-check: a repeated pre-wake heal failure stays silent
+ok - fm-mail-check: a missing mail plane is reported, not assumed
+FM_TEST_END 2026-12-03T17:35:00Z tests/fm-mail-check.test.sh exit=0 duration_ms=23968 gate_skip=false
+FM_TEST_SUMMARY total=1 failed=0 skipped_gate=0 duration_ms=24038
+FM_TEST_SUMMARY_FAMILY family=watcher-wake-lock count=1 duration_ms=23968 failed=0
+FM_TEST_SLOWEST rank=1 script=tests/fm-mail-check.test.sh duration_ms=23968

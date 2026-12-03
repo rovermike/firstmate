@@ -1,0 +1,19 @@
+### Scenario 8: the runner still packs balanced CI lanes with the refreshed fm-mail-check hint
+$ grep fm-mail-check tests/fm-test-ci-timings.tsv
+# fm-mail-check carries its measured sample plus the budget timeouts its
+tests/fm-mail-check.test.sh	24500
+# measured this run: duration_ms=23968 (see fm-mail-check-suite.txt)
+
+$ bin/fm-test-run.sh --check-coverage
+FM_TEST_COVERAGE ok total=351 parallel=27 parallel_max_ms=1387786 parallel_imbalance_ms=220 parallel_unhinted=0 serial=308 serial_shards=19 serial_unhinted=0 serial_max_ms=959433 serial_budget_ms=900000 herdr=16
+# exit=0
+
+$ bin/fm-test-run.sh --list-scheduled --lane portable-serial | head -5   (longest-hint-first)
+tests/fm-remote-secondmate-lifecycle-e2e.test.sh
+tests/fm-watch-triage.test.sh
+tests/fm-pr-check-security.test.sh
+tests/fm-watch-triage-pause.test.sh
+tests/fm-teardown.test.sh
+
+$ bin/fm-test-run.sh --list --lane portable-serial | grep mail-check
+tests/fm-mail-check.test.sh

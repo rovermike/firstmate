@@ -1,0 +1,22 @@
+### Scenario 3b (adversarial): an out-of-range budget in the watcher's own environment
+# home-bad-env/.env has no budget line; the value arrives from the environment instead
+# mailbox fixture holds one unseen message, uid 102
+
+-- BASE commit a1f99d57: refuses before the poll, so received mail never surfaces again
+$ FM_MAIL_CHECK_BUDGET=30 FM_HOME=home-bad-env base-bin/fm-mail-check.sh check
+# exit=2
+# stdout (all the watcher ever reads) = []
+# stderr (discarded by the watcher)   = [fm-mail-check: FM_MAIL_CHECK_BUDGET must be a whole number from 5 to 25]
+# state/.wake-queue after the base run: []
+$ FM_MAIL_CHECK_BUDGET=30 FM_HOME=home-bad-env base-bin/fm-mail-check.sh arm
+# fm-mail-check: FM_MAIL_CHECK_BUDGET must be a whole number from 5 to 25
+# base arm exit=
+
+-- this change: the same bad value polls on the default budget, surfaces the mail, and names itself
+$ FM_MAIL_CHECK_BUDGET=30 FM_CHECK_TIMEOUT=30 home-bad-env/state/mail.check.sh
+# exit=0  stdout lines=1
+mail: new mail: woke for 102; FM_MAIL_CHECK_BUDGET=30 is not a whole number from 5 to 25; polling on the 15s budget
+# durable mail wake row queued for the agent to drain:
+1796319594	1	check	mail:30001/102	check: mail 102 - mail from lab-sender@example.invalid - lab message 102
+$ FM_MAIL_CHECK_BUDGET=30 FM_HOME=home-bad-env bin/fm-mail-check.sh arm
+# armed: state/mail.check.sh

@@ -1,0 +1,11 @@
+### Scenario 6 (adversarial): a long annotated budget must not cost the poll its own diagnostic
+# home-long/.env budget line (an operator's incident note, 200 chars of padding):
+FM_MAIL_CHECK_BUDGET=25 # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+# this home points IMAP at a closed port, so the real poll fails with its own diagnostic
+# the check caps its line at 240 chars
+
+-- this change: the poll's own finding leads the line and the trailing complaint is what gets cut
+mail: fm-mail poll error: [Errno 61] Connection refused; FM_MAIL_CHECK_BUDGET=25 # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [truncated]
+
+-- commit 0d40f935 (note prefixed instead of trailing): the same input hides the poll's real finding
+mail: FM_MAIL_CHECK_BUDGET=25 # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [truncated]
